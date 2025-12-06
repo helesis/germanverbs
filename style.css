@@ -1,0 +1,352 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #FFE5B4 0%, #FFD89B 50%, #FFB347 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 800px;
+    width: 100%;
+    padding: 40px;
+    position: relative;
+}
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+}
+
+h1 {
+    text-align: center;
+    color: #FF8C42;
+    margin-bottom: 20px;
+    font-size: 2.5em;
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 1.2em;
+}
+
+.btn {
+    padding: 15px 40px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    display: block;
+    margin: 20px auto;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #FFB347 0%, #FF8C42 100%);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(255, 179, 71, 0.5);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Game Screen */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.progress-info {
+    flex: 1;
+    min-width: 200px;
+}
+
+#question-number {
+    display: block;
+    margin-bottom: 10px;
+    color: #FF8C42;
+    font-weight: 600;
+    font-size: 1.1em;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #e0e0e0;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #FFB347 0%, #FF8C42 100%);
+    transition: width 0.3s ease;
+    width: 0%;
+}
+
+.score-info {
+    font-size: 1.2em;
+    color: #333;
+}
+
+.score-info strong {
+    color: #FF8C42;
+    font-size: 1.3em;
+}
+
+.question-container {
+    text-align: center;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.timer-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.timer-circle {
+    position: relative;
+    width: 100px;
+    height: 100px;
+}
+
+.timer-svg {
+    width: 100px;
+    height: 100px;
+    transform: rotate(-90deg);
+}
+
+.timer-path {
+    fill: none;
+    stroke: #e0e0e0;
+    stroke-width: 8;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.1s linear;
+}
+
+.timer-path.active {
+    stroke: #FF8C42;
+}
+
+.timer-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #FF8C42;
+}
+
+.german-verb {
+    font-size: 3em;
+    color: #FF8C42;
+    margin: 20px 0;
+    font-weight: bold;
+}
+
+.question-text {
+    font-size: 1.3em;
+    color: #666;
+    margin-top: 10px;
+}
+
+.options-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.option-btn {
+    padding: 20px;
+    font-size: 1.2em;
+    border: 3px solid #e0e0e0;
+    border-radius: 15px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #333;
+    font-weight: 500;
+}
+
+.option-btn:hover {
+    border-color: #FFB347;
+    background: #FFF8DC;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 179, 71, 0.3);
+}
+
+.option-btn.correct {
+    background: #4caf50;
+    color: white;
+    border-color: #4caf50;
+}
+
+.option-btn.wrong {
+    background: #f44336;
+    color: white;
+    border-color: #f44336;
+}
+
+.option-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.feedback {
+    text-align: center;
+    font-size: 1.3em;
+    font-weight: bold;
+    min-height: 40px;
+    margin-top: 20px;
+}
+
+.feedback.correct {
+    color: #4caf50;
+}
+
+.feedback.wrong {
+    color: #f44336;
+}
+
+/* End Screen */
+.final-score {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.score-label {
+    font-size: 1.2em;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.score-value {
+    font-size: 4em;
+    color: #FF8C42;
+    font-weight: bold;
+}
+
+.hall-of-fame-form {
+    margin: 30px 0;
+    text-align: center;
+}
+
+.congrats {
+    font-size: 1.3em;
+    color: #4caf50;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+#player-name {
+    padding: 15px;
+    font-size: 1.1em;
+    border: 2px solid #FFB347;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 300px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.hall-of-fame {
+    margin: 30px 0;
+}
+
+.hall-of-fame h2 {
+    text-align: center;
+    color: #FF8C42;
+    margin-bottom: 20px;
+}
+
+#hall-of-fame-list {
+    list-style: none;
+    counter-reset: ranking;
+}
+
+#hall-of-fame-list li {
+    counter-increment: ranking;
+    padding: 15px;
+    margin: 10px 0;
+    background: #f5f5f5;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.1em;
+}
+
+#hall-of-fame-list li::before {
+    content: counter(ranking) ". ";
+    font-weight: bold;
+    color: #FF8C42;
+    margin-right: 10px;
+}
+
+#hall-of-fame-list li .name {
+    font-weight: 600;
+    color: #333;
+}
+
+#hall-of-fame-list li .score {
+    color: #FF8C42;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 2em;
+    }
+
+    .german-verb {
+        font-size: 2em;
+    }
+
+    .options-container {
+        grid-template-columns: 1fr;
+    }
+
+    .game-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .score-value {
+        font-size: 3em;
+    }
+}
+

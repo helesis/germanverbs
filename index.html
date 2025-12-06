@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Almanca Fiil Öğrenme Oyunu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div id="start-screen" class="screen active">
+            <h1>🇩🇪 Almanca Fiil Öğrenme Oyunu</h1>
+            <p class="subtitle">100 soru ile Almanca fiilleri öğren!</p>
+            <button id="start-btn" class="btn btn-primary">Oyunu Başlat</button>
+        </div>
+
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="progress-info">
+                    <span id="question-number">Soru 1/100</span>
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                </div>
+                <div class="score-info">
+                    <span>Puan: <strong id="current-score">0</strong></span>
+                </div>
+            </div>
+
+            <div class="question-container">
+                <div class="timer-container">
+                    <div class="timer-circle">
+                        <svg class="timer-svg">
+                            <circle id="timer-circle" class="timer-path" cx="50" cy="50" r="45"></circle>
+                        </svg>
+                        <div class="timer-text">
+                            <span id="timer-value">20</span>
+                        </div>
+                    </div>
+                </div>
+                <h2 id="german-verb" class="german-verb">sein</h2>
+                <p class="question-text">Bu fiilin Türkçe anlamı nedir?</p>
+            </div>
+
+            <div class="options-container">
+                <button class="option-btn" data-option="0"></button>
+                <button class="option-btn" data-option="1"></button>
+                <button class="option-btn" data-option="2"></button>
+                <button class="option-btn" data-option="3"></button>
+            </div>
+
+            <div id="feedback" class="feedback"></div>
+        </div>
+
+        <div id="end-screen" class="screen">
+            <h1>🎉 Oyun Bitti!</h1>
+            <div class="final-score">
+                <p class="score-label">Toplam Puanınız</p>
+                <p class="score-value" id="final-score">0</p>
+            </div>
+            <div id="hall-of-fame-form" class="hall-of-fame-form" style="display: none;">
+                <p class="congrats">🏆 Tebrikler! En iyi 10 arasına girdiniz!</p>
+                <input type="text" id="player-name" placeholder="Adınızı girin" maxlength="20">
+                <button id="save-score-btn" class="btn btn-primary">Kaydet</button>
+            </div>
+            <div class="hall-of-fame">
+                <h2>🏅 Hall of Fame</h2>
+                <ol id="hall-of-fame-list"></ol>
+            </div>
+            <button id="restart-btn" class="btn btn-primary">Tekrar Oyna</button>
+        </div>
+    </div>
+
+    <script src="verbs.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
+
